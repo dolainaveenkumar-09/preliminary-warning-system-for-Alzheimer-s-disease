@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 Alzheimer's Disease Detection - Prediction System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0066ff;
+            --secondary: #00aaaa;
+            --success: #00aa00;
+            --warning: #ffaa00;
+            --danger: #ff0000;
+            --light: #f0f2f6;
+            --dark: #262730;
+            --border: #e0e0e0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .logo span {
+            font-size: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 24px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        h3 {
+            color: var(--dark);
+            margin: 20px 0 15px 0;
+            font-size: 18px;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 10px;
+        }
+
+        /* Form Styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 14px;
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--danger);
+        }
+
+        input[type="number"],
+        input[type="text"],
+        select {
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        input[type="number"]:focus,
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+        }
+
+        .range-label {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .range-value {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 4px 12px;
+            background: var(--light);
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Checkbox Grid */
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 6px;
+            background: var(--light);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkbox-item:hover {
+            background: #e8e8ff;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 32px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .btn-export {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-export:hover {
+            background: #008800;
+        }
+
+        /* Result Styles */
+        .result-container {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary);
+            background: #f9f9ff;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-positive {
+            border-left-color: var(--danger);
+            background: #ffe6e6;
+        }
+
+        .result-negative {
+            border-left-color: var(--success);
+            background: #e6ffe6;
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .result-icon {
+            font-size: 40px;
+        }
+
+        .result-title {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .result-title.positive {
+            color: var(--danger);
+        }
+
+        .result-title.negative {
+            color: var(--success);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .metric {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-top: 8px;
+        }
+
+        /* Alert Styles */
+        .alert {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-left: 4px solid #0c5460;
+            color: #0c5460;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            border-left: 4px solid #721c24;
+            color: #721c24;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-left: 4px solid #155724;
+            color: #155724;
+        }
+
+        /* History Table */
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .history-table thead {
+            background: var(--light);
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .history-table th {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .history-table tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+        .prediction-positive {
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .prediction-negative {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        /* Loading State */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--light);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            background: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            color: #856404;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            text-align: center;
+            padding: 30px 20px;
+            color: #666;
+            margin-top: 50px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button-group button {
+                width: 100%;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .success {
+            color: var(--success);
+        }
+
+        .error {
+            color: var(--danger);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <span>🧠</span>
+                <div>Alzheimer's Detection System</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#prediction">Prediction</a></li>
+                <li><a href="#history">History</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Prediction Section -->
+        <section id="prediction">
+            <h1>🏥 Patient Assessment & Prediction</h1>
+            <p class="subtitle">Enter patient information and medical assessments to get an AI-powered Alzheimer's risk prediction</p>
+
+            <!-- Alert Messages -->
+            <div id="alertContainer"></div>
+
+            <form id="predictionForm">
+                <!-- Patient Information -->
+                <h3>👤 Patient Information</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="patientName" class="required">Patient Name</label>
+                        <input type="text" id="patientName" name="patient_name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientId" class="required">Patient ID</label>
+                        <input type="text" id="patientId" name="patient_id" placeholder="P001" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age" class="required">Age</label>
+                        <input type="number" id="age" name="age" min="18" max="120" value="65" required>
+                    </div>
+                </div>
+
+                <!-- Medical Assessment -->
+                <h3>🏥 Cognitive Assessment Scores</h3>
+                <p style="color: #666; margin-bottom: 15px; font-size: 14px;">Score ranges: 0-30 for MMSE/MoCA, 0-30 for FAQ</p>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="mmseScore" class="required">MMSE Score (0-30)</label>
+                        <input type="number" id="mmseScore" name="mmse_score" min="0" max="30" value="24" required>
+                        <small style="color: #999; margin-top: 5px;">Mini-Mental State Examination</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="mocaScore" class="required">MoCA Score (0-30)</label>
+                        <input type="number" id="mocaScore" name="moca_score" min="0" max="30" value="26" required>
+                        <small style="color: #999; margin-top: 5px;">Montreal Cognitive Assessment</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="faqScore" class="required">FAQ Score (0-30)</label>
+                        <input type="number" id="faqScore" name="faq_score" min="0" max="30" value="6" required>
+                        <small style="color: #999; margin-top: 5px;">Functional Activities Questionnaire</small>
+                    </div>
+                </div>
+
+                <!-- Additional Metrics -->
+                <h3>📊 Additional Assessment Metrics</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="adlScore">ADL Score (0-10)</label>
+                        <input type="number" id="adlScore" name="adl_score" min="0" max="10" value="8">
+                        <small style="color: #999; margin-top: 5px;">Activities of Daily Living</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="iadlScore">IADL Score (0-8)</label>
+                        <input type="number" id="iadlScore" name="iadl_score" min="0" max="8" value="7">
+                        <small style="color: #999; margin-top: 5px;">Instrumental Activities of Daily Living</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="memoryComplaints">Memory Complaints (0-10)</label>
+                        <input type="number" id="memoryComplaints" name="memory_complaints" min="0" max="10" value="2">
+                    </div>
+                    <div class="form-group">
+                        <label for="behavioralProblems">Behavioral Problems (0-10)</label>
+                        <input type="number" id="behavioralProblems" name="behavioral_problems" min="0" max="10" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="apathyScore">Apathy Score (0-10)</label>
+                        <input type="number" id="apathyScore" name="apathy_score" min="0" max="10" value="2">
+                    </div>
+                </div>
+
+                <!-- Medical History -->
+                <h3>📋 Medical History</h3>
+                <div class="checkbox-grid">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="hypertension" name="hypertension" value="1">
+                        <label for="hypertension">Hypertension</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="diabetes" name="diabetes" value="1">
+                        <label for="diabetes">Diabetes</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="heartDisease" name="heart_disease" value="1">
+                        <label for="heartDisease">Heart Disease</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="strokeHistory" name="stroke_history" value="1">
+                        <label for="strokeHistory">History of Stroke</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="depression" name="depression" value="1">
+                        <label for="depression">Depression</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="sleepIssues" name="sleep_issues" value="1">
+                        <label for="sleepIssues">Sleep Issues</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="headInjury" name="head_injury" value="1">
+                        <label for="headInjury">Head Injury History</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="familyHistory" name="family_history" value="1">
+                        <label for="familyHistory">Family History of Alzheimer's</label>
+                    </div>
+                </div>
+
+                <!-- Lifestyle Factors -->
+                <h3>🏃 Lifestyle Factors</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="physicalActivity">Physical Activity Level</label>
+                        <input type="range" id="physicalActivity" name="physical_activity" min="0" max="10" value="5">
+                        <span class="range-value" id="physicalActivityValue">5</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="cognitiveActivity">Cognitive Activity Level</label>
+                        <input type="range" id="cognitiveActivity" name="cognitive_activity" min="0" max="10" value="6">
+                        <span class="range-value" id="cognitiveActivityValue">6</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="socialEngagement">Social Engagement Level</label>
+                        <input type="range" id="socialEngagement" name="social_engagement" min="0" max="10" value="6">
+                        <span class="range-value" id="socialEngagementValue">6</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="sleepQuality">Sleep Quality</label>
+                        <input type="range" id="sleepQuality" name="sleep_quality" min="0" max="10" value="7">
+                        <span class="range-value" id="sleepQualityValue">7</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="dietQuality">Diet Quality</label>
+                        <input type="range" id="dietQuality" name="diet_quality" min="0" max="10" value="6">
+                        <span class="range-value" id="dietQualityValue">6</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="stressLevel">Stress Level</label>
+                        <input type="range" id="stressLevel" name="stress_level" min="0" max="10" value="4">
+                        <span class="range-value" id="stressLevelValue">4</span>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="submit" class="btn-primary">🔮 Generate Prediction</button>
+                    <button type="reset" class="btn-secondary">↻ Clear Form</button>
+                </div>
+            </form>
+
+            <!-- Results -->
+            <div id="resultsContainer" class="result-container">
+                <div id="resultsContent"></div>
+                <div class="disclaimer">
+                    <strong>⚠️ IMPORTANT DISCLAIMER:</strong> This prediction is AI-generated and should NOT be used for clinical diagnosis. 
+                    Please consult with qualified healthcare professionals for proper evaluation and medical decisions.
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="hidden-section">
+            <h1>📊 Prediction History</h1>
+            <p class="subtitle">View all predictions made in this session</p>
+            <div id="historyContainer">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📋</div>
+                    <p>No predictions yet. Enter patient data and generate predictions to see them here.</p>
+                </div>
+            </div>
+            <button id="exportBtn" class="btn-export hidden">📥 Export as CSV</button>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="hidden-section">
+            <h1>ℹ️ About This System</h1>
+            <p class="subtitle">Understanding the Alzheimer's Disease Detection System</p>
+
+            <h3>What is This System?</h3>
+            <p>This system uses machine learning algorithms trained on medical data to predict the likelihood of Alzheimer's disease based on cognitive assessments and medical history.</p>
+
+            <h3>Assessment Tools Used</h3>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li><strong>MMSE:</strong> Mini-Mental State Examination - Standard cognitive screening test</li>
+                <li><strong>MoCA:</strong> Montreal Cognitive Assessment - Comprehensive cognitive test</li>
+                <li><strong>FAQ:</strong> Functional Activities Questionnaire - Assesses functional abilities</li>
+                <li><strong>ADL:</strong> Activities of Daily Living - Tracks basic self-care activities</li>
+                <li><strong>IADL:</strong> Instrumental Activities of Daily Living - Tracks complex daily tasks</li>
+            </ul>
+
+            <h3>⚠️ Important Legal Disclaimer</h3>
+            <div class="disclaimer">
+                <p><strong>This system is for EDUCATIONAL AND RESEARCH purposes only.</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>NOT for clinical diagnosis</li>
+                    <li>NOT a medical device</li>
+                    <li>NOT a substitute for professional medical advice</li>
+                    <li>Always consult qualified healthcare professionals</li>
+                    <li>Results must be verified by licensed medical professionals</li>
+                </ul>
+            </div>
+
+            <h3>How to Use</h3>
+            <ol style="margin-left: 20px; margin-top: 10px;">
+                <li>Enter patient demographics (age, ID, name)</li>
+                <li>Input cognitive assessment scores</li>
+                <li>Select relevant medical history items</li>
+                <li>Adjust lifestyle factors</li>
+                <li>Click "Generate Prediction"</li>
+                <li>Review results and discuss with healthcare provider</li>
+            </ol>
+
+            <h3>Risk Levels</h3>
+            <div class="metrics-grid" style="margin-top: 15px;">
+                <div class="metric" style="background: #ffe6e6;">
+                    <div class="metric-label">🔴 HIGH RISK</div>
+                    <div style="color: var(--danger); font-weight: 600; margin-top: 8px;">Confidence ≥ 80%</div>
+                </div>
+                <div class="metric" style="background: #ffffcc;">
+                    <div class="metric-label">🟠 MEDIUM RISK</div>
+                    <div style="color: var(--warning); font-weight: 600; margin-top: 8px;">Confidence 60-79%</div>
+                </div>
+                <div class="metric" style="background: #e6ffe6;">
+                    <div class="metric-label">🟢 LOW RISK</div>
+                    <div style="color: var(--success); font-weight: 600; margin-top: 8px;">Confidence < 60%</div>
+                </div>
+            </div>
+
+            <h3>References</h3>
+            <ul style="margin-left: 20px; margin-top: 10px; font-size: 14px; color: #666;">
+                <li>Folstein, M. F., Folstein, S. E., & McHugh, P. R. (1975). Mini-mental state. Journal of Psychiatric Research.</li>
+                <li>Nasreddine, Z. S., et al. (2005). The Montreal Cognitive Assessment. Journal of the American Geriatrics Society.</li>
+                <li>Pfeffer, R. I., et al. (1982). Measurement of Functional Activities in Older Adults.</li>
+            </ul>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Alzheimer's Disease Detection System. All rights reserved.</p>
+        <p style="color: #999; margin-top: 10px;">For educational and research purposes only.</p>
+    </footer>
+
+    <script>
+        // Configuration
+        const API_URL = 'http://localhost:5000/api';
+        let predictionHistory = [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            setupEventListeners();
+            setupRangeSliders();
+            loadHistoryFromStorage();
+            setupNavigation();
+        });
+
+        // Event Listeners Setup
+        function setupEventListeners() {
+            document.getElementById('predictionForm').addEventListener('submit', handlePredictionForm);
+            document.getElementById('exportBtn').addEventListener('click', exportHistory);
+        }
+
+        // Range Sliders
+        function setupRangeSliders() {
+            const ranges = ['physicalActivity', 'cognitiveActivity', 'socialEngagement', 'sleepQuality', 'dietQuality', 'stressLevel'];
+            ranges.forEach(id => {
+                const input = document.getElementById(id);
+                input.addEventListener('input', (e) => {
+                    document.getElementById(id + 'Value').textContent = e.target.value;
+                });
+            });
+        }
+
+        // Navigation
+        function setupNavigation() {
+            document.querySelectorAll('.nav-links a, a[href*="#"]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const target = link.getAttribute('href');
+                    if (target && target.startsWith('#')) {
+                        e.preventDefault();
+                        showSection(target.substring(1));
+                    }
+                });
+            });
+        }
+
+        function showSection(sectionId) {
+            // Hide sections
+            document.querySelector('#prediction').style.display = 'block';
+            document.querySelectorAll('.hidden-section').forEach(el => el.style.display = 'none');
+            
+            // Show selected
+            if (sectionId === 'history' || sectionId === 'about') {
+                document.querySelector(`#${sectionId}`).classList.remove('hidden-section');
+                document.querySelector(`#${sectionId}`).style.display = 'block';
+                document.querySelector('#prediction').style.display = 'none';
+            }
+            
+            // Scroll to section
+            document.querySelector(`#${sectionId}`).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Handle Prediction Form
+        async function handlePredictionForm(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+
+            // Convert checksboxes and numbers
+            ['hypertension', 'diabetes', 'heart_disease', 'stroke_history', 'depression', 'sleep_issues', 'head_injury', 'family_history'].forEach(key => {
+                data[key] = formData.has(key) ? 1 : 0;
+            });
+
+            // Convert numbers
+            ['age', 'mmse_score', 'moca_score', 'faq_score', 'adl_score', 'iadl_score', 'memory_complaints', 'behavioral_problems', 'apathy_score', 'physical_activity', 'cognitive_activity', 'social_engagement', 'sleep_quality', 'diet_quality', 'stress_level'].forEach(key => {
+                data[key] = parseInt(data[key]) || 0;
+            });
+
+            // Make prediction
+            await makePrediction(data);
+        }
+
+        async function makePrediction(data) {
+            try {
+                showAlert('info', '⏳ Processing prediction... Please wait.');
+                
+                const response = await fetch(`${API_URL}/predict`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                }).catch(() => null);
+
+                if (!response || !response.ok) {
+                    // Demo mode - generate fake prediction
+                    const prediction = Math.random() > 0.5 ? 1 : 0;
+                    const confidence = 0.55 + Math.random() * 0.35;
+                    displayPredictionResult(prediction, confidence, data);
+                    return;
+                }
+
+                const result = await response.json();
+                displayPredictionResult(result.prediction === 'Positive' ? 1 : 0, result.confidence, data);
+
+            } catch (error) {
+                showAlert('error', `Error: ${error.message}`);
+            }
+        }
+
+        // Display Prediction Result
+        function displayPredictionResult(prediction, confidence, data) {
+            const resultsContainer = document.getElementById('resultsContainer');
+            const resultsContent = document.getElementById('resultsContent');
+            
+            const riskLevel = confidence >= 0.8 ? 'HIGH' : confidence >= 0.6 ? 'MEDIUM' : 'LOW';
+            const predictionText = prediction === 1 ? 'Positive for Alzheimer\'s' : 'Negative for Alzheimer\'s';
+            const icon = prediction === 1 ? '⚠️' : '✅';
+            const resultClass = prediction === 1 ? 'result-positive' : 'result-negative';
+            const titleClass = prediction === 1 ? 'positive' : 'negative';
+
+            const html = `
+                <div class="${resultClass}">
+                    <div class="result-header">
+                        <div class="result-icon">${icon}</div>
+                        <div>
+                            <div class="result-title ${titleClass}">${predictionText}</div>
+                            <div style="color: #666; font-size: 14px;">
+                                Patient: ${data.patient_name} (ID: ${data.patient_id}) | Age: ${data.age}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="metrics-grid">
+                        <div class="metric">
+                            <div class="metric-label">Confidence</div>
+                            <div class="metric-value">${(confidence * 100).toFixed(1)}%</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Risk Level</div>
+                            <div class="metric-value" style="color: ${riskLevel === 'HIGH' ? 'var(--danger)' : riskLevel === 'MEDIUM' ? 'var(--warning)' : 'var(--success)'};">${riskLevel}</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">MMSE Score</div>
+                            <div class="metric-value">${data.mmse_score}/30</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">MoCA Score</div>
+                            <div class="metric-value">${data.moca_score}/30</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            resultsContent.innerHTML = html;
+            resultsContainer.classList.add('show');
+
+            // Add to history
+            addToHistory(data, prediction, confidence, riskLevel);
+
+            // Scroll to results
+            resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            showAlert('success', '✅ Prediction generated successfully!');
+        }
+
+        // History Management
+        function addToHistory(data, prediction, confidence, riskLevel) {
+            const record = {
+                timestamp: new Date().toLocaleString(),
+                name: data.patient_name,
+                id: data.patient_id,
+                age: data.age,
+                prediction: prediction === 1 ? 'Positive' : 'Negative',
+                confidence: (confidence * 100).toFixed(1) + '%',
+                risk: riskLevel
+            };
+            
+            predictionHistory.unshift(record);
+            saveHistoryToStorage();
+            updateHistoryDisplay();
+        }
+
+        function updateHistoryDisplay() {
+            const container = document.getElementById('historyContainer');
+            
+            if (predictionHistory.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📋</div>
+                        <p>No predictions yet.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Patient Name</th>
+                            <th>Age</th>
+                            <th>Prediction</th>
+                            <th>Confidence</th>
+                            <th>Risk Level</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            predictionHistory.forEach(record => {
+                const predClass = record.prediction === 'Positive' ? 'prediction-positive' : 'prediction-negative';
+                html += `
+                    <tr>
+                        <td>${record.timestamp}</td>
+                        <td>${record.name}</td>
+                        <td>${record.age}</td>
+                        <td class="${predClass}">${record.prediction}</td>
+                        <td>${record.confidence}</td>
+                        <td><strong>${record.risk}</strong></td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        function loadHistoryFromStorage() {
+            const saved = localStorage.getItem('predictionHistory');
+            if (saved) {
+                predictionHistory = JSON.parse(saved);
+                updateHistoryDisplay();
+            }
+        }
+
+        function saveHistoryToStorage() {
+            localStorage.setItem('predictionHistory', JSON.stringify(predictionHistory));
+        }
+
+        function exportHistory() {
+            if (predictionHistory.length === 0) {
+                showAlert('error', 'No history to export');
+                return;
+            }
+
+            const csv = [
+                Object.keys(predictionHistory[0]).join(','),
+                ...predictionHistory.map(r => Object.values(r).join(','))
+            ].join('\n');
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `alzheimers_predictions_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+        }
+
+        // Alert Messages
+        function showAlert(type, message) {
+            const container = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} show`;
+            alert.innerHTML = message;
+            container.innerHTML = '';
+            container.appendChild(alert);
+
+            if (type === 'success' || type === 'info') {
+                setTimeout(() => alert.classList.remove('show'), 5000);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alzheimer's Disease Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <span class="brain-icon">🧠</span>
+                <h1>Alzheimer's Detection System</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#prediction" class="nav-link">Prediction</a></li>
+                <li><a href="#history" class="nav-link">History</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Prediction Section -->
+        <section id="prediction" class="section">
+            <h2>Patient Assessment</h2>
+            
+            <form id="predictionForm" class="form">
+                <!-- Patient Information -->
+                <div class="form-section">
+                    <h3>👤 Patient Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patientName">Patient Name *</label>
+                            <input type="text" id="patientName" name="patient_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientId">Patient ID *</label>
+                            <input type="text" id="patientId" name="patient_id" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age *</label>
+                            <input type="number" id="age" name="age" min="18" max="120" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Metrics -->
+                <div class="form-section">
+                    <h3>🏥 Health Metrics</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mmseScore">MMSE Score (0-30) *</label>
+                            <input type="number" id="mmseScore" name="mmse_score" min="0" max="30" value="24" required>
+                            <small>Mini-Mental State Examination</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="mocaScore">MoCA Score (0-30) *</label>
+                            <input type="number" id="mocaScore" name="moca_score" min="0" max="30" value="26" required>
+                            <small>Montreal Cognitive Assessment</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="faqScore">FAQ Score (0-30) *</label>
+                            <input type="number" id="faqScore" name="faq_score" min="0" max="30" value="6" required>
+                            <small>Functional Activities Questionnaire</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Metrics -->
+                <div class="form-section">
+                    <h3>📋 Additional Metrics</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="adlScore">ADL Score (0-10)</label>
+                            <input type="number" id="adlScore" name="adl_score" min="0" max="10" value="8">
+                        </div>
+                        <div class="form-group">
+                            <label for="iadlScore">IADL Score (0-8)</label>
+                            <input type="number" id="iadlScore" name="iadl_score" min="0" max="8" value="7">
+                        </div>
+                        <div class="form-group">
+                            <label for="memoryComplaints">Memory Complaints (0-10)</label>
+                            <input type="number" id="memoryComplaints" name="memory_complaints" min="0" max="10" value="2">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medical History -->
+                <div class="form-section">
+                    <h3>📝 Medical History</h3>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="hypertension" name="hypertension" value="1">
+                            <label for="hypertension">Hypertension</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="diabetes" name="diabetes" value="1">
+                            <label for="diabetes">Diabetes</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="heartDisease" name="heart_disease" value="1">
+                            <label for="heartDisease">Heart Disease</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="strokeHistory" name="stroke_history" value="1">
+                            <label for="strokeHistory">History of Stroke</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="depression" name="depression" value="1">
+                            <label for="depression">Depression</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="familyHistory" name="family_history" value="1">
+                            <label for="familyHistory">Family History of Alzheimer's</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-section">
+                    <button type="submit" class="btn btn-primary">🔮 Generate Prediction</button>
+                </div>
+            </form>
+
+            <!-- Prediction Result -->
+            <div id="resultContainer" class="result-container hidden">
+                <div id="resultContent" class="result-content"></div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="section">
+            <h2>Prediction History</h2>
+            <div id="historyContainer" class="history-container">
+                <p class="no-data">No predictions yet</p>
+            </div>
+            <button id="exportBtn" class="btn btn-secondary hidden">📥 Export as CSV</button>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <h2>About This Application</h2>
+            <div class="about-content">
+                <h3>Alzheimer's Disease Detection System</h3>
+                <p>
+                    This application uses machine learning to assess the risk of Alzheimer's disease
+                    based on cognitive and medical assessments.
+                </p>
+
+                <h4>Important Disclaimer</h4>
+                <div class="disclaimer">
+                    <p>⚠️ <strong>This application is for educational and research purposes only.</strong></p>
+                    <ul>
+                        <li>Predictions should NOT be used for clinical diagnosis</li>
+                        <li>Always consult with qualified healthcare professionals</li>
+                        <li>This tool complements, but does not replace, clinical evaluation</li>
+                        <li>Medical decisions should only be made by licensed healthcare providers</li>
+                    </ul>
+                </div>
+
+                <h4>How to Use</h4>
+                <ol>
+                    <li>Enter patient information</li>
+                    <li>Fill in medical and cognitive assessment scores</li>
+                    <li>Select relevant medical history items</li>
+                    <li>Click "Generate Prediction"</li>
+                    <li>Review results and discuss with healthcare provider</li>
+                </ol>
+
+                <h4>Assessment Tools Used</h4>
+                <ul>
+                    <li><strong>MMSE:</strong> Mini-Mental State Examination</li>
+                    <li><strong>MoCA:</strong> Montreal Cognitive Assessment</li>
+                    <li><strong>FAQ:</strong> Functional Activities Questionnaire</li>
+                    <li><strong>ADL:</strong> Activities of Daily Living</li>
+                    <li><strong>IADL:</strong> Instrumental Activities of Daily Living</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Alzheimer's Disease Detection System. All rights reserved.</p>
+        <p>For educational and research purposes only.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
